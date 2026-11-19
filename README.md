@@ -1,7 +1,7 @@
 # Example Terminal Backend
 ⚠️ **Note that this backend is intended for example purposes only**. Because endpoints are not authenticated, you should not use this backend in production.
 
-This is a simple [Sinatra](http://www.sinatrarb.com/) webapp that you can use to run the [Stripe Terminal](https://stripe.com/docs/terminal) example apps. To get started, you can choose from the following options:
+This is a simple [Node.js](https://nodejs.org/) and [Express](https://expressjs.com/) webapp that you can use to run the [Stripe Terminal](https://stripe.com/docs/terminal) example apps. To get started, you can choose from the following options:
 
 1. [Run it on a free Render account](#running-on-render)
 2. [Run it on Heroku](#running-on-heroku)
@@ -16,8 +16,7 @@ This is a simple [Sinatra](http://www.sinatrarb.com/) webapp that you can use to
 
 If you prefer running the backend locally, ensure the following are installed:
 
-- [Ruby](https://www.ruby-lang.org/en/documentation/installation/) 3.3.14
-- [Bundler](https://bundler.io/) >= 2.5
+- [Node.js](https://nodejs.org/en/download) 22 or later
 
 Clone down this repo to your computer, and then follow the steps below:
 
@@ -25,8 +24,8 @@ Clone down this repo to your computer, and then follow the steps below:
 ```
 STRIPE_TEST_SECRET_KEY={YOUR_API_KEY}
 ```
-2. In your terminal, run `bundle install`
-3. Run `ruby web.rb`
+2. In your terminal, run `npm install`
+3. Run `npm start`
 4. The example backend should now be running at `http://localhost:4567`
 5. Go to the [next steps](#next-steps) in this README for how to use this app
 
@@ -64,11 +63,20 @@ Next, navigate to one of our example apps. Follow the instructions in the README
 
 Requests to the backend can send their parameters either form-encoded (`application/x-www-form-urlencoded`) or as JSON (`application/json`).
 
+Every response is JSON. Errors use a single shape, `{"error": "..."}`, with these status codes:
+
+| Status | Meaning |
+|  :---  |  :---  |
+| 400 | Missing required parameter, malformed request body, or invalid API key |
+| 402 | The Stripe API returned an error |
+| 404 | Unknown endpoint |
+
 | SDK | Example App |
 |  :---  |  :---  |
 | iOS | https://github.com/stripe/stripe-terminal-ios |
 | JavaScript | https://github.com/stripe/stripe-terminal-js-demo |
 | Android | https://github.com/stripe/stripe-terminal-android |
 
+## Development
 
-
+Run the tests with `npm test`. They use a fake Stripe client, so they don't need an API key or network access.

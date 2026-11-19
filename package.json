@@ -1,0 +1,19 @@
+{
+  "name": "example-terminal-backend",
+  "private": true,
+  "description": "For testing the Stripe Terminal SDK example apps. https://stripe.com/docs/terminal",
+  "license": "MIT",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "stripe": "^23.1.0"
+  }
+}

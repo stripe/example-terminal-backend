@@ -1,11 +1,10 @@
-FROM ruby:3.3.14-alpine
+FROM node:24-alpine
 
-RUN apk add build-base
-RUN gem install bundler:2.5.22
-RUN mkdir -p /www/example-terminal-backend
 WORKDIR /www/example-terminal-backend
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
 COPY . .
-RUN bundle install
+ENV NODE_ENV=production
 EXPOSE 4567
 
-ENTRYPOINT ["ruby", "web.rb", "-o", "0.0.0.0"]
+CMD ["node", "server.js"]
